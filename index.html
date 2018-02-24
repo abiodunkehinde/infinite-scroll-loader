@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Infinite Scroll</title>
+  <style>
+    body { margin: 0; background: #f1f2f6; }
+    .card { background: white; margin: 20px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .loader { text-align: center; padding: 20px; font-size: 1.2em; }
+  </style>
+</head>
+<body>
+  <div id="content"></div>
+  <div class="loader" id="loader">Loading...</div>
+  <script>
+    let page = 1;
+    function load() {
+      const loader = document.getElementById('loader');
+      loader.style.display = 'block';
+      setTimeout(() => {
+        for(let i=0; i<5; i++) {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `<h3>Item ${(page-1)*5 + i + 1}</h3><p>This is dynamically loaded content.</p>`;
+          document.getElementById('content').appendChild(card);
+        }
+        loader.style.display = 'none';
+        page++;
+      }, 1000);
+    }
+    window.onscroll = () => {
+      if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) load();
+    };
+    load();
+  </script>
+</body>
+</html>
